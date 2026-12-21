@@ -1,18 +1,14 @@
-"""Write the alarm-clock review entry for make.fun."""
+"""Write the one-line excuse entry for make.fun."""
 
 import os
 import sys
 from pathlib import Path
 
-TEXT = "My alarm clock has a backup battery. This is not reassuring; it means the shriek can survive me."
+TEXT = "Alarm, five more minutes, please; I’ve stood up once already today, and I don’t think it took."
 
 
 def output_dir() -> str:
-    if "MAKEFUN_OUTPUT_DIR" in os.environ:
-        return os.environ["MAKEFUN_OUTPUT_DIR"]
-    if "OUTPUT_DIR" in os.environ:
-        return os.environ["OUTPUT_DIR"]
-    return "/output"
+    return os.environ.get("MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output"))
 
 
 def main() -> None:

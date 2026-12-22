@@ -8,7 +8,7 @@ EXCUSE = "I saw your text while holding a sleeping cat, and by the time my arm w
 
 
 def output_dir() -> str:
-    return os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
+    return os.getenv("MAKEFUN_OUTPUT_DIR", os.getenv("OUTPUT_DIR", "/output"))
 
 
 def main() -> None:

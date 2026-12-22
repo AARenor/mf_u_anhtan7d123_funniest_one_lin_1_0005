@@ -1,22 +1,22 @@
-"""Write the one-line excuse entry for make.fun."""
+"""Write the make.fun excuse entry."""
 
 import os
 import sys
 from pathlib import Path
 
-TEXT = "Alarm, five more minutes, please; I’ve stood up once already today, and I don’t think it took."
+EXCUSE = "I saw your text while holding a sleeping cat, and by the time my arm went numb I had decided the cat had seniority."
 
 
 def output_dir() -> str:
-    return os.environ.get("MAKEFUN_OUTPUT_DIR", os.environ.get("OUTPUT_DIR", "/output"))
+    return os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main() -> None:
-    assert 1 <= len(TEXT) <= 280
-    dest = Path(output_dir())
-    dest.mkdir(parents=True, exist_ok=True)
-    (dest / "entry.txt").write_bytes(TEXT.encode("utf-8"))
-    print(len(TEXT), file=sys.stderr)
+    assert 1 <= len(EXCUSE) <= 280
+    destination = Path(output_dir())
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / "entry.txt").write_bytes(EXCUSE.encode("utf-8"))
+    print(len(EXCUSE), file=sys.stderr)
 
 
 if __name__ == "__main__":
